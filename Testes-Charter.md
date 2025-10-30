@@ -1,0 +1,1 @@
+# Tests charters realizados na API - com foco na heuristica vader
