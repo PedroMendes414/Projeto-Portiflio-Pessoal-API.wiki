@@ -1,4 +1,3 @@
-# Modelagem dos testes
 
 ### Checklists de Teste - US 001 (Login de Usuário)
 | ID | Input (Usuário) | Input (Senha) | Input (Perfil) | Resultado Esperado |
