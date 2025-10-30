@@ -1,0 +1,1 @@
+# Aqui está armazenada toda a politica de testes do projeto
