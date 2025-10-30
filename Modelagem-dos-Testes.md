@@ -45,8 +45,6 @@
 ***
 
 ### Checklists de Teste - US 005 Registro de Novo Usuário (Normal e Admin)
-### Casos de Teste - US 005 (Cadastro de Usuário)
-
 | ID | Input (Usuário/Email) | Input (Senha) | Input (Tipo) | Resultado Esperado |
 |:---|:---|:---|:---|:---|
 | 1 | Válido (Novo) | Válida | Admin | Usuário cadastrado com sucesso |
