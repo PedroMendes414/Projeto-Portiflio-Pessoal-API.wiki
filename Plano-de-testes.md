@@ -2,8 +2,9 @@
 Baseado em testes em checklists
 
 ## 1. Épico e Estimativa Geral de Esforço em Testes
-
-
+| Épico| Esforço |
+|:---|:---|
+|API de Artigos QA |40hrs|
 ## 2. User Stories e Estimativa de Esforço em Testes
 
 | Código | Descrição | Esforço |
