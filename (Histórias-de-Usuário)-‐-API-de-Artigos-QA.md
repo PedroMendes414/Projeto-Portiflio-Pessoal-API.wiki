@@ -11,9 +11,8 @@
 **Endpoint Relacionado:** `POST /users/login`
 
 **Regras de Negócio (RN):**
-* **RN 01:** O sistema deve validar as credenciais (email e senha) contra os registros do banco de dados.
-* **RN 02:** Em caso de sucesso na autenticação, um token JWT deve ser gerado e retornado ao usuário.
-* **RN 03:** O token JWT é obrigatório para acessar os demais endpoints (exceto `/register` e `/login`).
+* **RN 01:** O sistema deve validar as credenciais (email e senha) e em caso de sucesso na autenticação, um token JWT deve ser gerado e retornado ao usuário.
+* **RN 02:** O token JWT é obrigatório para acessar os demais endpoints (exceto `/register` e `/login`).
 
 **Requisitos Funcionais (RF):**
 * **RF 01:** A API deve expor o endpoint `POST /users/login`.
@@ -22,7 +21,6 @@
 
 **Requisitos Não Funcionais (RNF):**
 * **RNF 01:** A resposta da autenticação deve ocorrer em menos de 1 segundo.
-* **RNF 02:** O token JWT deve ter um tempo de expiração definido (ex: 8 horas).
 
 **Critérios de Aceite (AC):**
 * **AC 1:** Dado que forneço credenciais válidas (email e senha corretos), devo receber um `Status 200 OK` e um token JWT válido na resposta.
@@ -43,9 +41,8 @@
 **Endpoint Relacionado:** `POST /articles`
 
 **Regras de Negócio (RN):**
-* **RN 01:** Apenas usuários autenticados (com token JWT válido) podem registrar artigos.
-* **RN 02:** O artigo criado deve ser automaticamente associado ao ID do usuário que o registrou (dono do artigo).
-* **RN 03:** Campos como "título" e "descrição" são obrigatórios (suposição baseada em APIs de artigo).
+* **RN 01:** Apenas usuários autenticados (com token JWT válido) podem registrar artigos e o artigo criado deve ser automaticamente associado ao ID do usuário que o registrou (dono do artigo).
+* **RN 02:** Campos como "título" e "descrição" são obrigatórios.
 
 **Requisitos Funcionais (RF):**
 * **RF 01:** A API deve expor o endpoint `POST /articles`.
@@ -89,7 +86,7 @@
 
 **Critérios de Aceite (AC):**
 * **AC 1 (Sucesso - Normal):** Dado que sou um usuário "normal" autenticado e tento remover um artigo (`{id}`) que *eu criei*, devo receber um `Status 200 OK` (ou `204 No Content`) e o artigo deve ser removido.
-* **AC 2 (Sucesso - Admin):** Dado que sou um usuário "admin" autenticado e tento remover um artigo (`{id}`) que *eu NÃO criei*, devo receber um `Status 200 OK` (ou `204 No Content`) e o artigo deve ser removido.
+* **AC 2 (Sucesso - Admin):** Dado que sou um usuário "admin" autenticado e tento remover um artigo (`{id}`) que *eu NÃO criei*, devo receber um `Status 200 OK` e o artigo deve ser removido.
 * **AC 3 (Falha - Permissão):** Dado que sou um usuário "normal" autenticado e tento remover um artigo (`{id}`) que *foi criado por outro usuário*, devo receber um `Status 403 Forbidden` e uma mensagem de erro.
 * **AC 4 (Falha - Auth):** Dado que tento remover um artigo sem enviar o token JWT, devo receber um `Status 401 Unauthorized`.
 * **AC 5 (Falha - Não Encontrado):** Dado que tento remover um artigo com um `{id}` que não existe, devo receber um `Status 404 Not Found`.
@@ -113,12 +110,12 @@
 
 **Requisitos Funcionais (RF):**
 * **RF 01:** A API deve expor o endpoint `GET /articles` para listagem total.
-* **RF 02:** A API deve expor o endpoint `GET /articles/search` (presumivelmente com um *query param*, ex: `?q=texto`) para busca textual.
+* **RF 02:** A API deve expor o endpoint `GET /articles/search` para busca com texto.
 * **RF 03:** Ambos os endpoints devem esperar um *Header* de Autorização com o token JWT.
 * **RF 04:** Devem retornar um *array* (lista) de objetos do tipo artigo.
 
 **Requisitos Não Funcionais (RNF):**
-* **RNF 01:** O tempo de resposta para listagem e busca deve ser otimizado (uso de índices no DB).
+* **RNF 01:** O tempo de resposta para listagem e busca deve ser otimizado.
 
 **Critérios de Aceite (AC):**
 * **AC 1 (Listar Sucesso):** Dado que estou autenticado (JWT válido), ao chamar `GET /articles`, devo receber `Status 200 OK` e um *array* de artigos.
@@ -151,8 +148,7 @@
 * **RF 04:** O sistema deve criptografar o campo `password` antes de persistir no banco de dados.
 
 **Requisitos Não Funcionais (RNF):**
-* **RNF 01:** O endpoint de registro é público e não deve exigir autenticação (token JWT).
-* **RNF 02:** A validação de email duplicado deve ser eficiente.
+* **RNF 01:** O endpoint de registro deve ser realizado em menos de 1 segundo.
 
 **Critérios de Aceite (AC):**
 * **AC 1 (Sucesso - Normal):** Dado que envio dados válidos (nome, email não existente, senha) e o `role` "normal", devo receber um `Status 201 Created` e os dados do usuário criado (sem a senha).
