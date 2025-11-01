@@ -152,3 +152,35 @@
 * **AC 2 (Sucesso - Admin):** Dado que envio dados válidos (nome, email não existente, senha) e o `role` "admin", devo receber um `Status 201 Created` e os dados do usuário criado (sem a senha).
 * **AC 3 (Falha - Email Duplicado):** Dado que tento registrar um usuário com um `email` que já existe no banco de dados, devo receber um `Status 400 Bad Request` (ou 409 Conflict) e uma mensagem de erro indicando que o email já está em uso.
 * **AC 4 (Falha - Dados Faltando):** Dado que tento registrar um usuário sem enviar um campo obrigatório (ex: `email` ou `password`), devo receber um `Status 400 Bad Request` e uma mensagem de validação.
+
+
+---
+
+## US 006: Detalhamento de Artigo por ID
+
+**Título:** Busca de Artigo Específico por ID
+
+**Como um:** Usuário autenticado
+**Eu quero:** Buscar os detalhes de um único artigo fornecendo o seu ID
+**Para que:** Eu possa visualizar o conteúdo completo e específico desse artigo.
+
+**Endpoint Relacionado:** `GET /articles/{id}`
+
+**Regras de Negócio (RN):**
+* **RN 01:** Apenas usuários autenticados (com token JWT válido) podem visualizar os detalhes de um artigo.
+* **RN 02:** O sistema deve retornar o artigo completo correspondente ao ID fornecido, se ele existir.
+* **RN 03:** O sistema deve retornar um erro se o artigo com o ID especificado não for encontrado.
+
+**Requisitos Funcionais (RF):**
+* **RF 01:** A API deve expor o endpoint `GET /articles/{id}`.
+* **RF 02:** O endpoint deve esperar um *Header* de Autorização com o token JWT (Bearer Token).
+* **RF 03:** O `{id}` do artigo deve ser passado como um parâmetro na rota (path parameter).
+* **RF 04:** Em caso de sucesso, deve retornar o objeto JSON completo do artigo.
+
+**Requisitos Não Funcionais (RNF):**
+* **RNF 01:** O tempo de resposta para a busca por ID deve ser otimizado (inferior a 1 segundo).
+
+**Critérios de Aceite (AC):**
+* **AC 1 (Sucesso):** Dado que estou autenticado (JWT válido) e forneço um `{id}` de artigo que *existe*, devo receber um `Status 200 OK` e os dados completos do artigo no *body* da resposta.
+* **AC 2 (Falha - Não Encontrado):** Dado que estou autenticado (JWT válido) e forneço um `{id}` de artigo que *não existe*, devo receber um `Status 404 Not Found` e uma mensagem de erro apropriada.
+* **AC 3 (Falha - Auth):** Dado que tento buscar os detalhes de um artigo por `{id}` sem enviar o token JWT, devo receber um `Status 401 Unauthorized`.
