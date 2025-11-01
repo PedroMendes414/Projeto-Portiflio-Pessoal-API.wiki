@@ -5,26 +5,26 @@
 **Título:** Login de Usuário para Obtenção de Token
 
 **Como um:** Usuário registrado (seja "normal" ou "admin")
-**Eu quero:** Fazer login na API fornecendo minhas credenciais (email e senha)
+**Eu quero:** Fazer login na API fornecendo minhas credenciais (usuario e senha)
 **Para que:** Eu possa receber um token JWT (JSON Web Token) e acessar as funcionalidades protegidas da API.
 
 **Endpoint Relacionado:** `POST /users/login`
 
 **Regras de Negócio (RN):**
 * **RN 01:** O sistema deve validar as credenciais (email e senha) e em caso de sucesso na autenticação, um token JWT deve ser gerado e retornado ao usuário.
-* **RN 02:** O token JWT é obrigatório para acessar os demais endpoints (exceto `/register` e `/login`).
+* **RN 02:** O token JWT é obrigatório para acessar os demais endpoints (exceto `/register`,`/login` e /articles).
 
 **Requisitos Funcionais (RF):**
 * **RF 01:** A API deve expor o endpoint `POST /users/login`.
-* **RF 02:** O endpoint deve aceitar um *body* com `email` e `password`.
+* **RF 02:** O endpoint deve aceitar um *body* com `usuario` e `password`.
 * **RF 03:** Deve retornar o token JWT no *body* da resposta em caso de sucesso.
 
 **Requisitos Não Funcionais (RNF):**
 * **RNF 01:** A resposta da autenticação deve ocorrer em menos de 1 segundo.
 
 **Critérios de Aceite (AC):**
-* **AC 1:** Dado que forneço credenciais válidas (email e senha corretos), devo receber um `Status 200 OK` e um token JWT válido na resposta.
-* **AC 2:** Dado que forneço uma senha incorreta, devo receber um `Status 401 Unauthorized` (ou 400) e uma mensagem de erro apropriada.
+* **AC 1:** Dado que forneço credenciais válidas (email e senha corretos), devo receber um `Status 201 OK` e um token JWT válido na resposta.
+* **AC 2:** Dado que forneço uma senha incorreta, devo receber um `Status 401 Unauthorized` e uma mensagem de erro apropriada.
 * **AC 3:** Dado que forneço um email não cadastrado, devo receber um `Status 404 Not Found` (ou 401) e uma mensagem de erro apropriada.
 * **AC 4:** Dado que tento fazer login sem enviar o campo `email` ou `password`, devo receber um `Status 400 Bad Request`.
 
@@ -47,16 +47,15 @@
 **Requisitos Funcionais (RF):**
 * **RF 01:** A API deve expor o endpoint `POST /articles`.
 * **RF 02:** O endpoint deve esperar um *Header* de Autorização com o token JWT (Bearer Token).
-* **RF 03:** O endpoint deve aceitar um *body* com os dados do artigo (ex: `title`, `description`, `content`).
-* **RF 04:** O sistema deve persistir o artigo no banco de dados, vinculando o `userId` do token ao artigo.
+* **RF 03:** O endpoint deve aceitar um *body* com os dados do artigo (ex: `title`, `content`).
 
 **Requisitos Não Funcionais (RNF):**
 * **RNF 01:** A API deve validar a autenticidade e validade (expiração) do token JWT.
 
 **Critérios de Aceite (AC):**
 * **AC 1:** Dado que estou autenticado (JWT válido) e envio os dados obrigatórios do artigo, devo receber um `Status 201 Created` e os dados do artigo criado.
-* **AC 2:** Dado que tento registrar um artigo sem enviar o token JWT no *Header*, devo receber um `Status 401 Unauthorized`.
-* **AC 3:** Dado que tento registrar um artigo com um token JWT inválido ou expirado, devo receber um `Status 401 Unauthorized`.
+* **AC 2:** Dado que tento registrar um artigo sem enviar o token JWT no *Header*, devo receber um `Status 401`.
+* **AC 3:** Dado que tento registrar um artigo com um token JWT inválido ou expirado, devo receber um `Status 401`.
 * **AC 4:** Dado que tento registrar um artigo sem um campo obrigatório (ex: `title`), devo receber um `Status 400 Bad Request` e uma mensagem de validação.
 
 ---
@@ -131,21 +130,19 @@
 **Título:** Cadastro de Novo Usuário na Plataforma
 
 **Como um:** Novo visitante (ou administrador do sistema)
-**Eu quero:** Registrar um novo usuário fornecendo email, senha e tipo (normal ou admin)
+**Eu quero:** Registrar um novo usuário fornecendo usuario, senha e tipo (normal ou admin)
 **Para que:** Eu (ou o novo usuário) possa obter credenciais para acessar a API e suas funcionalidades.
 
 **Endpoint Relacionado:** `POST /users/register`
 
 **Regras de Negócio (RN):**
-* **RN 01:** O email fornecido para o cadastro deve ser único na plataforma (não pode haver dois usuários com o mesmo email).
+* **RN 01:** O usuario fornecido para o cadastro deve ser único na plataforma (não pode haver dois usuários com o mesmo nome).
 * **RN 02:** O sistema deve permitir o registro de dois tipos (perfis) de usuário: "normal" e "admin".
-* **RN 03:** A senha deve ser armazenada de forma segura (criptografada) no banco de dados, nunca em texto plano.
 
 **Requisitos Funcionais (RF):**
 * **RF 01:** A API deve expor o endpoint `POST /users/register`.
-* **RF 02:** O endpoint deve aceitar um *body* com `name`, `email`, `password` e `role` (tipo/perfil).
-* **RF 03:** O sistema deve validar se o `email` já existe no banco de dados antes de criar o novo usuário.
-* **RF 04:** O sistema deve criptografar o campo `password` antes de persistir no banco de dados.
+* **RF 02:** O endpoint deve aceitar um *body* com `username`, `password` e `role` (tipo/perfil).
+* **RF 03:** O sistema deve validar se o `usuario` já existe na api.
 
 **Requisitos Não Funcionais (RNF):**
 * **RNF 01:** O endpoint de registro deve ser realizado em menos de 1 segundo.
