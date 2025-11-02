@@ -1,61 +1,74 @@
 
 ### Checklists de Teste - US 001 (Login de Usuário)
-| ID | Input (Usuário) | Input (Senha) | Input (Perfil) | Resultado Esperado |
-|:---|:---|:---|:---|:---|
-| 1 | Usuário Válido | Senha Válida | admin | Login com sucesso |
-| 2 | Usuário Válido | Senha Válida | normal | Login com sucesso |
-| 3 | Usuário Válido | Senha não inserida | admin | Login sem sucesso (Senha obrigatória) |
-| 4 | Usuário Válido | Senha não inserida | normal | Login sem sucesso (Senha obrigatória) |
-| 5 | Usuário Válido | Senha vazia | admin | Login sem sucesso (Senha obrigatória) |
-| 6 | Usuário Válido | Senha vazia | normal | Login sem sucesso (Senha obrigatória) |
+| ID | Usuario | Senha | Perfil | Resultado esperado | Status | Token |
+|:---|:---|:---|:---|:---|:---|:---|
+| 1 | Válido | Válida | Admin | Login bem-sucedido | 200 | Gerado |
+| 2 | Válido | Válida | Normal | Login bem-sucedido | 200 | Gerado |
+| 3 | Válido | Vazia | Admin | Credenciais inválidas | 401 | Não gerado |
+| 4 | Válido | Vazia | Normal | Credenciais inválidas | 401 | Não gerado |
+| 5 | Vazio | Válida | Admin | Credenciais inválidas | 401 | Não gerado |
+| 6 | Vazio | Válida | Normal | Credenciais inválidas | 401 | Não gerado |
+| 7 | Vazio | Vazia | Admin | Credenciais inválidas | 401 | Não gerado |
+| 8 | Vazio | Vazia | Normal | Credenciais inválidas | 401 | Não gerado |
 
 ***
 
 ### Checklists de Teste - US 002 Registro (Criação) de Artigo
-| ID | Input (Título) | Input (Descrição) | Resultado Esperado |
-|:---|:---|:---|:---|
-| 1 | Preenchido | Preenchida | Artigo salvo (Sucesso) |
-| 2 | Preenchido | Vazio | Artigo salvo (Erro- A descrição é obrigatória) |
-| 3 | Vazio | Preenchida | Artigo não salvo (Erro - Título é obrigatório) |
-| 4 | Vazio | Vazio | Artigo não salvo (Erro - Título é obrigatório) |
+| ID | Token | Titulo | Descrição | Resultado esperado | Status |
+|:---|:---|:---|:---|:---|:---|
+| 1 | Inserido | Preenchido | Preenchido | Artigo criado | 201 |
+| 2 | Inserido | Preenchido | Vazio | Título e conteúdo são obrigatórios | 400 |
+| 3 | Inserido | Vazio | Preenchido | Título e conteúdo são obrigatórios | 400 |
+| 4 | Inserido | Vazio | Vazio | Título e conteúdo são obrigatórios | 400 |
+| 5 | Inválido | Preenchido | Preenchido | Token Inválido | 403 |
+| 6 | Inválido | Preenchido | Vazio | Token Inválido | 403 |
+| 7 | Vazio | Preenchido | Preenchido | Token não fornecido | 401 |
+| 8| Vazio | Preenchido | Vazio | Token não fornecido | 401 |
+| 9| Vazio | Vazio | Preenchido | Token não fornecido | 401 |
 
 ***
 ### Checklists de Teste - US 003 Remoção de Artigo (Regras de Permissão)
-| ID | Perfil (Usuário Logado) | Contexto (Dono do Artigo) | Resultado Esperado |
-|:---|:---|:---|:---|
-| 1 | Admin | Próprio usuário | Artigo removido com sucesso |
-| 2 | Admin | Usuário diferente | Artigo removido com sucesso |
-| 3 | Normal | Próprio usuário | Artigo removido com sucesso |
-| 4 | Normal | Usuário diferente | Permissão não concedida (Erro) |
+| C ID | Token | Perfil | Contexto | Artigo | Resultado esperado | Status |
+|:---|:---|:---|:---|:---|:---|:---|
+| 1 | Válido | Admin | Próprio usuário | Existente | Artigo removido | 204 |
+| 2 | Válido | Admin | Próprio usuário | Inexistente | Artigo não encontrado | 404 |
+| 3 | Válido | Admin | Usuário diferente | Existente | Artigo removido | 204 |
+| 4 | Válido | Normal | Próprio usuário | Existente | Sem permissão para remover este artigo ou token inválido | 403 |
+| 5 | Inválido | Admin | Próprio usuário | Existente | Sem permissão para remover este artigo ou token inválido | 403 |
+| 6 | Vazio | Admin | Próprio usuário | Existente | Token não fornecido | 401 |
 
 ***
 ### Checklists de Teste - US 004.1 Busca de artigos por Texto
-| ID | Ação (Campo de Texto) | Resultado Esperado |
-|:---|:---|:---|
-| 1 | Pesquisar artigo existente | Artigo encontrado com sucesso |
-| 2 | Pesquisar artigo inexistente | Nenhum resultado encontrado |
+| ID | Token | Campo de texto | Resultado esperado | Status |
+|:---|:---|:---|:---|:---|
+| 1 | Válido | Artigo existente | Artigos encontrados | 200 |
+| 2 | Válido | Artigo inexistente | Artigos não encontrados | 400 |
+| 3 | Inválido | Artigo existente | Token inválido | 403 |
+| 4 | Inválido | Artigo inexistente | Token inválido | 403 |
+| 5 | Vazio | Artigo existente | Token não fornecido | 401 |
+| 6 | Vazio | Artigo inexistente | Token não fornecido | 401 |
 
 ### Checklists de Teste - US 004.2 Listagem de artigos
-| ID | Contexto (Tela Inicial) | Resultado Esperado |
-|:---|:---|:---|
-| 1 | Existem artigos cadastrados | Retorna os artigos cadastrados |
-| 2 | Nenhum artigo cadastrado | Nenhum resultado encontrado (Lista vazia) |
+| ID | Token | Tela inicial | Resultado esperado | Status |
+|:---|:---|:---|:---|:---|
+| 1 | Válido | Existem artigos cadastrados | Lista de artigos | 200 |
+| 2 | Válido | Nenhum artigo cadastrado | Lista vazia | 200 |
+| 3 | Inválido | Existem artigos cadastrados | Token inválido | 403 |
+| 4 | Inválido | Nenhum artigo cadastrado | Token inválido | 403 |
+| 5 | Vazio | Existem artigos cadastrados | Token não fornecido | 401 |
+| 6 | Vazio | Nenhum artigo cadastrado | Token não fornecido | 401 |
 
 ***
 
 ### Checklists de Teste - US 005 Registro de Novo Usuário (Normal e Admin)
-| ID | Input (Usuário/Email) | Input (Senha) | Input (Tipo) | Resultado Esperado |
-|:---|:---|:---|:---|:---|
-| 1 | Válido (Novo) | Válida | Admin | Usuário cadastrado com sucesso |
-| 2 | Válido (Novo) | Válida | Normal | Usuário cadastrado com sucesso |
-| 3 | Válido (Novo) | Vazia | Admin | Usuario não cadastrado (Senha obrigatória) |
-| 4 | Válido (Novo) | Vazia | Normal | Usuario não cadastrado (Senha obrigatória) |
-| 5 | Válido (Novo) | Inválida (Ex: < 6 chars) | Admin | Usuario não cadastrado (Senha não cumpre requisitos) |
-| 6 | Válido (Novo) | Inválida (Ex: < 6 chars) | Normal | Usuario não cadastrado (Senha não cumpre requisitos) |
-| 7 | Vazio | Válida | Admin | Usuario não cadastrado (Email obrigatório) |
-| 9 | Vazio | Vazia | Admin | Usuario não cadastrado (Campos obrigatórios) |
-| 10 | Vazio | Vazia | Normal | Usuario não cadastrado (Campos obrigatórios) |
-| 11 | Vazio | Inválida | Admin | Usuario não cadastrado (Email obrigatório) |
-| 12 | Vazio | Inválida | Normal | Usuario não cadastrado (Email obrigatório) |
-| 13 | Já cadastrado (usuario existe) | Válida | Admin | Usuario não cadastrado (Usuario já em uso) |
+| ID | Usuario | Senha | Tipo | Resultado esperado | Status |
+|:---|:---|:---|:---|:---|:---|
+| 1 | Válido | Válida | Admin | Usuario criado | 200 |
+| 2 | Válido | Válida | Normal | Usuario criado | 200 |
+| 3 | Válido | Vazia | Admin | Usuario não cadastrado | 400 |
+| 5 | Válido | Inválida | Admin | Usuario não cadastrado | 400 |
+| 7 | Vazio | Válida | Admin | Usuario não cadastrado | 400 |
+| 13 | Já cadastrado | Válida | Admin | Usuario já cadastrado | 400 |
+
+
 
