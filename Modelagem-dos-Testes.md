@@ -70,5 +70,14 @@
 | 7 | Vazio | Válida | Admin | Usuario não cadastrado | 400 |
 | 13 | Já cadastrado | Válida | Admin | Usuario já cadastrado | 400 |
 
-
+***
+### Checklists de Teste - U5 006 Detalhe de Artigo por ID 
+| Caso de Teste ID | Token | Artigo | Resultado esperado | Status |
+|:---|:---|:---|:---|:---|
+| 1 | Válido | Cadastrado | Artigo encontrado | 201 |
+| 2 | Válido | Não cadastrado | Artigo não encontrado | 404 |
+| 3 | Inválido | Cadastrado | Token Inválido | 403 |
+| 4 | Inválido | Não cadastrado | Token Inválido | 403 |
+| 5 | Vazio | Cadastrado | Token Vazio | 401 |
+| 6 | Vazio | Não cadastrado | Token Vazio | 401 |
 
