@@ -66,9 +66,9 @@
 | 1 | Válido | Válida | Admin | Usuario criado | 200 |
 | 2 | Válido | Válida | Normal | Usuario criado | 200 |
 | 3 | Válido | Vazia | Admin | Usuario não cadastrado | 400 |
-| 5 | Válido | Inválida | Admin | Usuario não cadastrado | 400 |
-| 7 | Vazio | Válida | Admin | Usuario não cadastrado | 400 |
-| 13 | Já cadastrado | Válida | Admin | Usuario já cadastrado | 400 |
+| 4 | Válido | Inválida | Admin | Usuario não cadastrado | 400 |
+| 5 | Vazio | Válida | Admin | Usuario não cadastrado | 400 |
+| 6 | Já cadastrado | Válida | Admin | Usuario já cadastrado | 400 |
 
 ***
 ### Checklists de Teste - U5 006 Detalhe de Artigo por ID 
