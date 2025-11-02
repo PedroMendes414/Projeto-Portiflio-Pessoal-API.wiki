@@ -1,4 +1,3 @@
-# Política de Testes
 Baseado na ISO-29119-3.
 
 ## Histórico de Mudanças
