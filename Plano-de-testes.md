@@ -1,4 +1,3 @@
-# Plano e Estratégia de Testes Adaptada
 
 ## 1. Épico e Estimativa Geral de Esforço em Testes
 
