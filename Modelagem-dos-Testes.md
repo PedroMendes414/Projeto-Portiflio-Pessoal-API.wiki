@@ -8,8 +8,7 @@
 | 4 | Válido | Vazia | Normal | Credenciais inválidas | 401 | Não gerado |
 | 5 | Vazio | Válida | Admin | Credenciais inválidas | 401 | Não gerado |
 | 6 | Vazio | Válida | Normal | Credenciais inválidas | 401 | Não gerado |
-| 7 | Vazio | Vazia | Admin | Credenciais inválidas | 401 | Não gerado |
-| 8 | Vazio | Vazia | Normal | Credenciais inválidas | 401 | Não gerado |
+
 
 ***
 
@@ -22,9 +21,7 @@
 | 4 | Inserido | Vazio | Vazio | Título e conteúdo são obrigatórios | 400 |
 | 5 | Inválido | Preenchido | Preenchido | Token Inválido | 403 |
 | 6 | Inválido | Preenchido | Vazio | Token Inválido | 403 |
-| 7 | Vazio | Preenchido | Preenchido | Token não fornecido | 401 |
-| 8| Vazio | Preenchido | Vazio | Token não fornecido | 401 |
-| 9| Vazio | Vazio | Preenchido | Token não fornecido | 401 |
+
 
 ***
 ### Checklists de Teste - US 003 Remoção de Artigo (Regras de Permissão)
@@ -72,7 +69,7 @@
 
 ***
 ### Checklists de Teste - U5 006 Detalhe de Artigo por ID 
-| Caso de Teste ID | Token | Artigo | Resultado esperado | Status |
+| ID | Token | Artigo | Resultado esperado | Status |
 |:---|:---|:---|:---|:---|
 | 1 | Válido | Cadastrado | Artigo encontrado | 201 |
 | 2 | Válido | Não cadastrado | Artigo não encontrado | 404 |
