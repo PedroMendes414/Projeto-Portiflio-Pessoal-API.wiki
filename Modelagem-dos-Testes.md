@@ -68,7 +68,7 @@
 | 6 | Já cadastrado | Válida | Admin | Usuario já cadastrado | 400 |
 
 ***
-### Checklists de Teste - U5 006 Detalhe de Artigo por ID 
+### Checklists de Teste - US 006 Detalhe de Artigo por ID 
 | ID | Token | Artigo | Resultado esperado | Status |
 |:---|:---|:---|:---|:---|
 | 1 | Válido | Cadastrado | Artigo encontrado | 201 |
