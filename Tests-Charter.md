@@ -12,12 +12,13 @@ Para descobrir se o método post está devidamente implementado na API
 **Tamanho da Sessão:** 20 minutos
 
 ## Notas:
-1.Quando envio uma string vazia para username, senha e role, a api não valida corretamente que os campos não estão preenchidos
-2.É possivel cadastrar usuário com campos vázios
-3.Quando apaga o campo 'username' do body da requisição e envio, ele não valida a falta do campo
+
+1. Quando envio uma string vazia para username, senha e role, a api não valida corretamente que os campos não estão preenchidos
+2. É possivel cadastrar usuário com campos vázios
+3. Quando apaga o campo 'username' do body da requisição e envio, ele não valida a falta do campo
 
 ## Defeitos
-1.É possível cadastrar usuários enviando strings vazias nos campos do body
-2.Mesmo apagando o campo 'username' do body da requisição a api não valida corretamente a falta dele
+1. É possível cadastrar usuários enviando strings vazias nos campos do body
+2. Mesmo apagando o campo 'username' do body da requisição a api não valida corretamente a falta dele
 
 ## Perguntas
