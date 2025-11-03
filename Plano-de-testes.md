@@ -92,7 +92,6 @@
 ## 4. Missões de Teste Exploratório
 
 * **Missão 1:** Validação dos verbos presentes na API (POST, GET E DELETE)
-* **Missão 2:** Validação da autorização do Token e suas variações nos endpoints
 
 ## 5. Testes Não Funcionais
 
