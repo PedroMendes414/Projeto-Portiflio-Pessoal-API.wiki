@@ -1,0 +1,1 @@
+# Resultados e métricas feitas pelos testes de perfomance com k6
