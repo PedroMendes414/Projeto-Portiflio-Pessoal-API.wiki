@@ -110,7 +110,7 @@ Testes "caminho feliz" que devem ser automatizados para garantir a regressão a 
 | 001.1 | Realizar login com sucesso | Receber Status 200 OK e token é gerado | API |
 | 002.1 | Cadastrar artigo com sucesso | Receber Status 200 OK e um array com 1 objeto | API |
 | 003.1 | Remover um artigo do sistema com sucesso | Receber Status 204 No Content (Item removido) | API |
-| 004.1 | Pesquisar artigo existente por nome | Receber Status 204 No Content (Carrinho limpo) | API |
+| 004.1 | Pesquisar artigos existentes por nome | Receber Status 200 com dados dos artigos | API |
 | 005.1 | Registrar novo usuário com sucesso | Receber Status 200(Usuário cadastrado) | API |
 
 ## 7. Mapeamento dos Dados de Teste
