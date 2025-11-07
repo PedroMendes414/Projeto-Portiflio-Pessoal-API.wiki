@@ -94,3 +94,8 @@ Casos: 3
 Sucesso: 1 ✅
 Falha: 2 ❌
 Status: Reprovado, o endpoint está sem a autenticação com token
+
+
+# Collection do postman:
+[Artigos QA.postman_collection.json](https://github.com/user-attachments/files/23423797/Artigos.QA.postman_collection.json)
+
